@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>图片水印工具</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>🖼️ 图片水印工具</h1>
+      <p class="subtitle">飞书自定义应用</p>
+    </header>
+
+    <!-- 步骤 1: 上传图片 -->
+    <section class="card">
+      <h2>步骤 1: 上传图片</h2>
+      <div class="upload-area" id="uploadArea">
+        <input type="file" id="imageInput" accept="image/*" hidden>
+        <div class="upload-placeholder" onclick="document.getElementById('imageInput').click()">
+          <span class="upload-icon">📷</span>
+          <span class="upload-text">点击上传或拖拽图片到此处</span>
+          <span class="upload-hint">支持 JPG、PNG 格式</span>
+        </div>
+        <img id="previewImage" class="preview-image" style="display: none;">
+      </div>
+    </section>
+
+    <!-- 步骤 2: 水印设置 -->
+    <section class="card">
+      <h2>步骤 2: 水印设置</h2>
+      
+      <div class="form-grid">
+        <div class="form-group">
+          <label>水印文字</label>
+          <textarea id="watermarkText" rows="3" placeholder="输入水印文字，支持多行">仅供内部使用</textarea>
+        </div>
+
+        <div class="form-group">
+          <label>水印类型</label>
+          <select id="watermarkType">
+            <option value="text">文字水印</option>
+            <option value="logo">Logo 水印</option>
+            <option value="mixed">文字 + Logo</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>布局模式</label>
+          <select id="layoutMode">
+            <option value="tile">全页平铺</option>
+            <option value="header-box">页眉文字框</option>
+            <option value="footer-box">页脚文字框</option>
+            <option value="diagonal">角线分布</option>
+            <option value="corners">四角分布</option>
+            <option value="free">拖拽自由</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>字体</label>
+          <select id="fontFamily">
+            <option value="Microsoft YaHei">微软雅黑</option>
+            <option value="SimSun">宋体</option>
+            <option value="SimHei">黑体</option>
+            <option value="KaiTi">楷体</option>
+            <option value="Arial">Arial</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>字号：<span id="fontSizeValue">42</span>px</label>
+          <input type="range" id="fontSize" min="12" max="120" value="42">
+        </div>
+
+        <div class="form-group">
+          <label>颜色</label>
+          <input type="color" id="color" value="#ffffff">
+        </div>
+
+        <div class="form-group">
+          <label>透明度：<span id="opacityValue">30</span>%</label>
+          <input type="range" id="opacity" min="0.05" max="1" step="0.01" value="0.3">
+        </div>
+
+        <div class="form-group">
+          <label>旋转角度：<span id="rotationValue">-25</span>°</label>
+          <input type="range" id="rotation" min="-45" max="45" value="-25">
+        </div>
+
+        <div class="form-group" id="logoGroup" style="display: none;">
+          <label>上传 Logo</label>
+          <input type="file" id="logoInput" accept="image/*">
+        </div>
+
+        <div class="form-group" id="logoSizeGroup" style="display: none;">
+          <label>Logo 大小：<span id="logoSizeValue">18</span>%</label>
+          <input type="range" id="logoSize" min="5" max="50" value="18">
+        </div>
+
+        <div class="form-group" id="freePositionGroup" style="display: none;">
+        </div>
+      </div>
+    </section>
+
+    <!-- 步骤 3: 预览 -->
+    <section class="card">
+      <h2>步骤 3: 预览</h2>
+      <div class="canvas-container">
+        <canvas id="canvas"></canvas>
+      </div>
+      <div class="canvas-hint" id="canvasHint">请先上传图片</div>
+    </section>
+
+    <!-- 步骤 4: 操作 -->
+    <section class="card">
+      <h2>步骤 4: 保存</h2>
+      <div class="form-group" style="margin-bottom: 16px;">
+        <label>保存格式</label>
+        <select id="downloadFormat">
+          <option value="png">PNG（无损）</option>
+          <option value="jpeg">JPG（小文件）</option>
+          <option value="webp">WebP（现代格式）</option>
+        </select>
+      </div>
+      <div class="action-buttons">
+        <button class="btn btn-success" id="downloadBtn" disabled>
+          <span class="btn-icon">💾</span>
+          下载图片
+        </button>
+      </div>
+      <div class="status-message" id="statusMessage"></div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
